@@ -1,0 +1,218 @@
+{
+  "app_title": "AegisLocal SOC v2.0",
+  "app_subtitle": "Detecção Offline de Phishing com IA, Forense de Cabeçalhos & Triagem Executiva de SOC",
+  "privacy_pill": "100% Offline • Apenas Localhost • Proteção PII LGPD • Zero Armazenamento Bruto",
+  "sidebar": {
+    "language_label": "Interface Language / Idioma",
+    "ollama_section": "Copiloto de IA Local (Ollama)",
+    "status_online": "ONLINE • localhost:11434",
+    "status_offline": "OFFLINE • Fallback Baseado em Regras Ativo",
+    "model_label": "Modelo Local",
+    "model_help": "Selecione um modelo Ollama instalado localmente. Padrão: llama3.2.",
+    "model_not_found": "O modelo selecionado não está baixado localmente. Execute `ollama pull {model}` ou escolha um modelo instalado.",
+    "refresh_ollama": "Atualizar Conexão",
+    "engine_status_section": "Motor de Detecção",
+    "ml_status_ready": "Classificador NLP Local: Pronto",
+    "privacy_section": "Privacy by Design (LGPD / GDPR)",
+    "privacy_note": "Corpos de e-mail, cabeçalhos, remetentes e URLs brutas são analisados apenas em memória volátil. Dados sensíveis (e-mails, CPFs, CNPJs, chaves de API e IPs) são mascarados automaticamente antes da inferência local no LLM e nunca são gravados no SQLite.",
+    "audit_section": "Banco de Auditoria",
+    "clear_audit_btn": "Limpar Logs de Demonstração",
+    "clear_audit_success": "Logs de auditoria anonimizados foram limpos."
+  },
+  "tabs": {
+    "scanner": "Scanner de Triagem de Ameaças",
+    "analytics": "Analytics Executivo de SOC"
+  },
+  "scanner": {
+    "presets_heading": "Exemplos Rápidos para Demonstração",
+    "presets_caption": "Carregue um ataque de phishing realista ou um e-mail corporativo legítimo com um clique.",
+    "preset_phishing_badge": "PHISHING",
+    "preset_legit_badge": "LEGÍTIMO",
+    "eml_uploader_label": "Enviar Arquivo .eml Bruto (Forense de Cabeçalhos: SPF / DKIM / DMARC & Spoofing)",
+    "eml_uploader_help": "Analisa From, Reply-To, Return-Path e Authentication-Results estritamente em memória volátil. Teste rapidamente com data/sample_phishing_microsoft_spoof.eml.",
+    "eml_loaded_caption": "Arquivo .eml carregado: {filename} — Forense de cabeçalhos ativa para a análise.",
+    "eml_parse_error": "Não foi possível processar o arquivo .eml enviado: {error}",
+    "input_label": "Corpo do E-mail Suspeito, Mensagem ou URL",
+    "input_placeholder": "Cole aqui o texto do e-mail, cabeçalhos ou URLs suspeitas para análise 100% local...",
+    "analyze_btn": "Executar Análise Híbrida de Ameaças",
+    "clear_btn": "Limpar Texto",
+    "empty_warning": "Cole o texto de um e-mail ou URL, envie um arquivo .eml ou selecione um exemplo acima antes de executar a análise.",
+    "results_heading": "Veredito de Triagem & Telemetria de Risco",
+    "risk_score_label": "Score Híbrido de Risco",
+    "classification_label": "Nível de Severidade",
+    "heuristic_score_label": "Motor Heurístico",
+    "ml_score_label": "Probabilidade ML Local",
+    "urls_found_label": "URLs Extraídas",
+    "forensics_heading": "Forense de Cabeçalhos de E-mail (.eml)",
+    "forensics_from": "From (Remetente)",
+    "forensics_reply_to": "Reply-To (Responder Para)",
+    "forensics_return_path": "Return-Path (Retorno)",
+    "forensics_spoofing_alert": "Divergência de Spoofing de Remetente Detectada",
+    "forensics_spoofing_clean": "Domínios do Remetente Alinhados",
+    "forensics_not_present": "Não informado",
+    "vectors_heading": "Vetores de Ameaça Detectados",
+    "no_vectors_msg": "Nenhum indicador heurístico de alto risco foi acionado. Sempre confirme solicitações inesperadas por um canal corporativo oficial.",
+    "extracted_urls_heading": "URLs Extraídas (Neutralizadas para Revisão Segura)",
+    "no_urls_msg": "Nenhuma URL detectada no texto analisado.",
+    "copilot_heading": "Copiloto Analista SOC & Plano de Ação",
+    "copilot_badge_llm": "Gerado via Ollama Local ({model})",
+    "copilot_badge_fallback": "Playbook SOC Determinístico Baseado em Regras (Ollama Offline)",
+    "copilot_streaming": "Gerando análise local de triagem SOC...",
+    "pii_badge_masked": "Proteção PII LGPD: {count} item(ns) mascarado(s) antes do LLM ({breakdown})",
+    "pii_badge_clean": "Proteção PII LGPD: 0 itens sensíveis detectados",
+    "pii_cat_email": "E-mail",
+    "pii_cat_cpf": "CPF",
+    "pii_cat_cnpj": "CNPJ",
+    "pii_cat_api_key": "Chave API",
+    "pii_cat_ipv4": "IPv4",
+    "audit_logged_caption": "Telemetria anonimizada registrada no SQLite local (conteúdo bruto descartado).",
+    "feedback_heading": "Feedback do Analista (Human-in-the-Loop) & Exportação de Incidente",
+    "feedback_confirm_btn": "Confirmar Veredito",
+    "feedback_fp_btn": "Reportar Falso Positivo",
+    "feedback_confirmed_msg": "Feedback do analista registrado: Veredito Confirmado.",
+    "feedback_fp_msg": "Feedback do analista registrado: Marcado como Falso Positivo.",
+    "export_md_btn": "Baixar Ticket de Incidente (.md)"
+  },
+  "classifications": {
+    "low": "RISCO BAIXO",
+    "medium": "RISCO MÉDIO",
+    "high": "RISCO ALTO",
+    "critical": "AMEAÇA CRÍTICA"
+  },
+  "classification_summaries": {
+    "low": "Provavelmente Legítimo — Sinais mínimos de phishing detectados.",
+    "medium": "Suspeito — Requer verificação manual cautelosa.",
+    "high": "Provável Phishing — Não clique em links nem forneça credenciais.",
+    "critical": "Phishing de Alta Confiança — Coloque em quarentena e reporte ao SOC imediatamente."
+  },
+  "vectors": {
+    "header_spoofing": {
+      "name": "Divergência de Spoofing no Cabeçalho de E-mail",
+      "description": "O domínio visível em From não corresponde aos domínios de Reply-To e/ou Return-Path — forte indicador de falsificação de remetente ou sequestro de resposta.",
+      "action": "Coloque a mensagem em quarentena, audite os logs do gateway de e-mail e bloqueie os domínios falsificados de Reply-To / Return-Path."
+    },
+    "email_auth_failure": {
+      "name": "Falha de Autenticação de E-mail (SPF / DKIM / DMARC)",
+      "description": "Os cabeçalhos Authentication-Results indicam falha em SPF, DKIM ou DMARC, apontando para um servidor de envio não autorizado ou forjado.",
+      "action": "Aplique políticas rígidas de DMARC (p=reject) no gateway de e-mail e bloqueie o IP de origem do relay."
+    },
+    "raw_ip_url": {
+      "name": "Endereço IP Direto na URL",
+      "description": "O link aponta diretamente para um endereço IP numérico em vez de um domínio corporativo verificado — técnica comum de evasão e captura de credenciais.",
+      "action": "Bloqueie o IP de destino no proxy/firewall e não acesse o link."
+    },
+    "url_shortener": {
+      "name": "Encurtador de URL Ofuscado",
+      "description": "Utiliza serviço público de encurtamento para ocultar o domínio real de destino de gateways de e-mail e usuários.",
+      "action": "Inspecione o destino expandido em sandbox isolada antes de permitir acesso."
+    },
+    "typosquatting": {
+      "name": "Typosquatting de Marca / Domínio Corporativo",
+      "description": "O domínio imita visualmente ou se assemelha a uma instituição corporativa, nuvem, governo ou banco confiável.",
+      "action": "Reporte o domínio falso ao SOC/Threat Intel para bloqueio em DNS e takedown."
+    },
+    "punycode_homograph": {
+      "name": "Ataque Homográfico IDN / Punycode",
+      "description": "Contém rótulo punycode (xn--) frequentemente abusado para falsificar caracteres legítimos visualmente.",
+      "action": "Trate como falsificação de alto risco e bloqueie o domínio imediatamente."
+    },
+    "urgency_coercion": {
+      "name": "Gatilho de Urgência e Coerção",
+      "description": "Usa prazos artificiais, ameaças de bloqueio/suspensão ou pressão executiva para burlar o senso crítico do usuário.",
+      "action": "Pause e confirme a solicitação fora de banda usando um diretório corporativo oficial."
+    },
+    "credential_harvesting": {
+      "name": "Solicitação de Credenciais / MFA",
+      "description": "Solicita senhas, login SSO, códigos MFA ou revalidação de conta por meio de um fluxo externo.",
+      "action": "Nunca insira credenciais corporativas via links de e-mail; acesse o portal oficial diretamente."
+    },
+    "financial_request": {
+      "name": "Solicitação Financeira / Pagamento",
+      "description": "Solicita transferências, pagamento urgente de fatura, PIX, boleto ou alteração de dados bancários.",
+      "action": "Confirme qualquer pagamento ou alteração bancária por telefone conhecido e fluxo de dupla aprovação."
+    },
+    "suspicious_tld": {
+      "name": "Domínio de Topo (TLD) de Alto Risco",
+      "description": "A URL utiliza um TLD de baixa reputação frequentemente associado a infraestrutura descartável de phishing.",
+      "action": "Trate links externos em TLDs descartáveis como não confiáveis e analise em ambiente isolado."
+    }
+  },
+  "fallback": {
+    "verdict_header": "Veredito Executivo do SOC",
+    "drivers_header": "Principais Fatores de Risco",
+    "actions_header": "Ações Recomendadas para Usuário e SOC",
+    "low_verdict": "Risco baixo ({score}/100). Tanto os indicadores heurísticos ({h_score}/100) quanto o classificador ML local ({ml_prob}%) apontam para comunicação corporativa normal, sem vetores ativos de phishing.",
+    "medium_verdict": "Risco moderado ({score}/100). Foram detectados sinais linguísticos ou de links suspeitos (Heurística: {h_score}/100, ML: {ml_prob}%). Trate com cautela até confirmação independente.",
+    "high_verdict": "Risco alto ({score}/100). Fortes indicadores de phishing detectados (Heurística: {h_score}/100, ML: {ml_prob}%). Provável engenharia social ou golpe de credenciais/financeiro.",
+    "critical_verdict": "Ameaça crítica ({score}/100). Múltiplos indicadores de alta severidade convergiram (Heurística: {h_score}/100, ML: {ml_prob}%). Contenção imediata recomendada.",
+    "ml_driver": "Classificador NLP local identificou padrões textuais com {ml_prob}% de probabilidade de phishing.",
+    "no_drivers": "Nenhuma assinatura heurística maliciosa foi acionada; a probabilidade do NLP local manteve-se baixa ({ml_prob}%).",
+    "default_low_actions": [
+      "Prossiga normalmente, mantendo boas práticas de verificação para anexos ou links inesperados.",
+      "Caso seja solicitado posteriormente algum pagamento ou alteração de credenciais, confirme por canal interno oficial."
+    ],
+    "default_elevated_actions": [
+      "NÃO clique em links incorporados, não escaneie QR codes nem baixe anexos.",
+      "Reporte a mensagem ao Security Operations Center (SOC) com os cabeçalhos completos para bloqueio no gateway.",
+      "Caso credenciais já tenham sido informadas, revogue imediatamente as sessões ativas, troque a senha e redefina o MFA."
+    ]
+  },
+  "analytics": {
+    "heading": "Telemetria Executiva de SOC & Auditoria",
+    "privacy_banner": "Privacy-by-Design Ativo: Este painel consolida estritamente metadados anonimizados do SQLite local (data/audit_logs.db). Nenhum conteúdo bruto de mensagem é armazenado.",
+    "empty_state": "Nenhuma análise foi registrada ainda. Execute um exemplo de demonstração, envie um arquivo .eml ou faça uma análise personalizada na aba Scanner de Triagem para preencher a telemetria.",
+    "kpi_total_scans": "Total de Análises",
+    "kpi_high_risk_rate": "Taxa Alto / Crítico",
+    "kpi_avg_score": "Score Médio de Risco",
+    "kpi_llm_rate": "Assistido por LLM Local",
+    "kpi_model_precision": "Precisão do Modelo (Feedback)",
+    "kpi_precision_na": "N/D",
+    "kpi_precision_subtext": "{confirmed}/{total} confirmados",
+    "kpi_precision_empty_subtext": "Sem avaliações ainda",
+    "chart_vectors_heading": "Principais Vetores de Ameaça Acionados",
+    "chart_no_vectors": "Nenhum vetor de ameaça foi acionado nas análises registradas até o momento.",
+    "chart_severity_heading": "Distribuição de Severidade",
+    "chart_x_count": "Detecções",
+    "chart_y_vector": "Vetor de Ameaça",
+    "table_heading": "Log Recente de Auditoria Anonimizada",
+    "export_csv_btn": "Exportar Log de Auditoria Anonimizado (.csv)",
+    "col_id": "ID",
+    "col_timestamp": "Data/Hora (UTC)",
+    "col_language": "Idioma",
+    "col_score": "Score de Risco",
+    "col_classification": "Classificação",
+    "col_urls": "URLs",
+    "col_vectors": "Vetores Acionados",
+    "col_llm": "LLM Local",
+    "col_feedback": "Feedback Analista",
+    "feedback_confirmed": "Confirmado",
+    "feedback_false_positive": "Falso Positivo",
+    "feedback_pending": "Pendente",
+    "yes": "Sim",
+    "no": "Não",
+    "none_label": "Nenhum"
+  },
+  "report": {
+    "title": "Ticket de Triagem de Incidente — AegisLocal SOC",
+    "metadata_heading": "Resumo de Telemetria do Incidente",
+    "field_col": "Campo",
+    "value_col": "Valor",
+    "ticket_id_label": "ID do Ticket",
+    "timestamp_label": "Gerado em (UTC)",
+    "copilot_engine_label": "Motor do Copiloto",
+    "pii_masked_label": "Itens PII Mascarados (LGPD)",
+    "analyst_feedback_label": "Verificação do Analista",
+    "feedback_confirmed": "Veredito Confirmado",
+    "feedback_false_positive": "Marcado como Falso Positivo",
+    "feedback_pending": "Aguardando Revisão do Analista",
+    "forensics_heading": "Forense de Cabeçalhos (.eml)",
+    "eml_file_label": "Arquivo .eml Analisado",
+    "spoofing_label": "Spoofing de Remetente Detectado",
+    "not_present": "Não informado",
+    "yes": "Sim",
+    "no": "Não",
+    "evidence_label": "Evidências",
+    "none_label": "Nenhum",
+    "privacy_footer": "Gerado 100% offline pelo AegisLocal SOC v2.0. Corpos brutos de e-mail nunca são armazenados em disco; URLs são neutralizadas e dados sensíveis (PII) são mascarados antes da inferência local."
+  }
+}

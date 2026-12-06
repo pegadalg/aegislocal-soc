@@ -1,0 +1,50 @@
+[
+  {
+    "id": "phishing_m365_sso",
+    "category": "phishing",
+    "en": {
+      "label": "M365 SSO Password Reset (Typosquatting)",
+      "content": "Subject: [URGENT] Action Required: Microsoft 365 Account Suspension in 24 Hours\n\nDear Employee,\n\nOur corporate identity security system detected an unusual sign-in attempt on your Microsoft 365 SSO account. To prevent permanent suspension within 24 hours, you must immediately verify your password and re-authenticate your MFA token.\n\nComplete verification immediately at:\nhttps://micros0ft-sso-verify.com/auth/reset-password\n\nFailure to confirm your credentials today will result in immediate loss of email and SharePoint access.\n\nIT Identity Helpdesk"
+    },
+    "pt": {
+      "label": "Alerta Microsoft 365 / Banco (Typosquatting)",
+      "content": "Assunto: [URGENTE] Ação Imediata: Suspensão de Conta Microsoft 365 e Acesso Corporativo em 24 Horas\n\nPrezado Colaborador,\n\nNosso sistema de segurança detectou uma tentativa suspeita de acesso à sua conta corporativa Microsoft 365. Para evitar o bloqueio imediato e definitivo em até 24 horas, valide sua senha e reative seu token MFA agora mesmo.\n\nAcesse o portal de verificação urgente:\nhttps://micros0ft-sso-verificacao.com/auth/redefinir-senha\n\nCaso não confirme suas credenciais hoje, seu acesso ao e-mail e aos sistemas internos será suspenso imediatamente.\n\nSuporte de Identidade TI"
+    }
+  },
+  {
+    "id": "phishing_bec_finance",
+    "category": "phishing",
+    "en": {
+      "label": "Urgent CFO Invoice / Wire (Shortener + IP)",
+      "content": "Subject: CONFIDENTIAL — Urgent Wire Transfer Needed Before 4 PM\n\nHi,\n\nI am currently stepping into a board meeting and cannot take calls. Please process an urgent vendor invoice wire transfer of $48,500 immediately so we do not incur penalties today.\n\nDownload the updated wire instructions and bank routing details here:\nhttps://bit.ly/3xUrgentWire2026\nBackup finance portal: http://185.220.101.45/finance/invoice-8842.html\n\nKeep this confidential and confirm as soon as the payment is released.\n\nSent from Executive Mobile"
+    },
+    "pt": {
+      "label": "Boleto / PIX Urgente Diretoria (Encurtador + IP)",
+      "content": "Assunto: CONFIDENCIAL — Pagamento PIX / Fatura Urgente Hoje até 16h\n\nOlá,\n\nEstou entrando em reunião de conselho agora e não posso atender ligações. Preciso que realize com máxima urgência o pagamento via PIX ou transferência bancária da fatura de fornecedor no valor de R$ 48.500,00 ainda hoje para evitar multa contratual.\n\nBaixe o boleto atualizado e os dados bancários pelo link abaixo:\nhttps://bit.ly/3xFaturaUrgente2026\nPortal alternativo: http://185.220.101.45/financeiro/fatura-8842.html\n\nTrate com sigilo e confirme assim que o pagamento for compensado.\n\nEnviado do Celular Executivo"
+    }
+  },
+  {
+    "id": "legit_it_maintenance",
+    "category": "legitimate",
+    "en": {
+      "label": "Scheduled IT Maintenance Notice",
+      "content": "Subject: Scheduled Weekend Maintenance Window — Corporate VPN & GitHub Enterprise\n\nHello Team,\n\nAs part of our routine monthly security patching cycle, the Infrastructure team will perform scheduled maintenance on our corporate VPN gateways this Saturday from 02:00 to 04:00 UTC.\n\nNo action is required from your side, and IT will never ask for your password or MFA codes. You can follow live status updates on our official internal portal or check repository documentation at https://github.com/status.\n\nThank you for your cooperation,\nEnterprise Infrastructure & Operations"
+    },
+    "pt": {
+      "label": "Aviso de Manutenção Programada de TI",
+      "content": "Assunto: Janela de Manutenção Programada — VPN Corporativa e Repositórios Internos\n\nOlá equipe,\n\nComo parte do nosso ciclo mensal de atualizações de segurança, o time de Infraestrutura realizará manutenção programada nos gateways da VPN corporativa neste sábado, das 02h00 às 04h00 (horário de Brasília).\n\nNenhuma ação é necessária da sua parte e a equipe de TI nunca solicita senhas ou códigos de verificação. Acompanhe o status operacional na intranet oficial ou consulte as notas técnicas em https://github.com/status.\n\nObrigado pela compreensão,\nEquipe de Infraestrutura e Operações"
+    }
+  },
+  {
+    "id": "legit_quarterly_allhands",
+    "category": "legitimate",
+    "en": {
+      "label": "Q4 All-Hands & Roadmap Invite",
+      "content": "Subject: Invitation: Q4 Engineering & Security All-Hands Meeting\n\nHi everyone,\n\nWe are excited to invite you to our Q4 All-Hands next Thursday at 15:00. We will review product milestones, share our 2027 engineering roadmap, and celebrate recent team launches.\n\nThe calendar invite has already been added to your corporate calendar. Feel free to submit questions ahead of time in the shared notes document on https://google.com/drive or during the live Q&A session.\n\nLooking forward to seeing everyone there,\nInternal Communications Team"
+    },
+    "pt": {
+      "label": "Convite Reunião Geral Trimestral (All-Hands)",
+      "content": "Assunto: Convite: Reunião Geral de Engenharia e Segurança — 4º Trimestre\n\nOlá pessoal,\n\nConvidamos todos para a nossa Reunião Geral do 4º trimestre na próxima quinta-feira, às 15h00. Vamos apresentar os resultados de produto, compartilhar o roadmap de engenharia para 2027 e celebrar as entregas recentes da equipe.\n\nO convite já está disponível na sua agenda corporativa. Fiquem à vontade para enviar perguntas antecipadamente no documento colaborativo em https://google.com/drive ou durante a sessão ao vivo.\n\nContamos com a participação de todos,\nEquipe de Comunicação Interna"
+    }
+  }
+]

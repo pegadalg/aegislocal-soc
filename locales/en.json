@@ -1,0 +1,218 @@
+{
+  "app_title": "AegisLocal SOC v2.0",
+  "app_subtitle": "Offline AI Phishing Detection, Header Forensics & Executive SOC Triage",
+  "privacy_pill": "100% Offline • Localhost Only • LGPD PII Guard • Zero Raw Body Storage",
+  "sidebar": {
+    "language_label": "Interface Language / Idioma",
+    "ollama_section": "Local AI Copilot (Ollama)",
+    "status_online": "ONLINE • localhost:11434",
+    "status_offline": "OFFLINE • Rule-Based Fallback Active",
+    "model_label": "Local Model",
+    "model_help": "Select an installed Ollama model. Defaults to llama3.2.",
+    "model_not_found": "Selected model is not pulled locally. Run `ollama pull {model}` or pick an installed model.",
+    "refresh_ollama": "Refresh Connection",
+    "engine_status_section": "Detection Engine",
+    "ml_status_ready": "Local NLP Classifier: Ready",
+    "privacy_section": "Privacy by Design (LGPD / GDPR)",
+    "privacy_note": "Email bodies, headers, senders, and raw URLs are analyzed strictly in volatile memory. Sensitive PII (emails, CPFs, CNPJs, API keys, IPv4s) is automatically masked before local LLM inference and never persisted to SQLite.",
+    "audit_section": "Audit Database",
+    "clear_audit_btn": "Clear Demo Audit Logs",
+    "clear_audit_success": "Anonymized audit logs cleared."
+  },
+  "tabs": {
+    "scanner": "Threat Triage Scanner",
+    "analytics": "Executive SOC Analytics"
+  },
+  "scanner": {
+    "presets_heading": "Quick Demo Presets",
+    "presets_caption": "Load a realistic corporate phishing or legitimate message in one click.",
+    "preset_phishing_badge": "PHISHING",
+    "preset_legit_badge": "LEGITIMATE",
+    "eml_uploader_label": "Upload Raw .eml File (Header Forensics: SPF / DKIM / DMARC & Spoofing)",
+    "eml_uploader_help": "Parses From, Reply-To, Return-Path, and Authentication-Results strictly in volatile memory. Try data/sample_phishing_microsoft_spoof.eml for quick testing.",
+    "eml_loaded_caption": "EML loaded: {filename} — Header forensics active for threat analysis.",
+    "eml_parse_error": "Unable to parse uploaded .eml file: {error}",
+    "input_label": "Suspicious Email Body, Message, or URL",
+    "input_placeholder": "Paste email text, headers, or suspicious URLs here for 100% local analysis...",
+    "analyze_btn": "Run Hybrid Threat Analysis",
+    "clear_btn": "Clear Input",
+    "empty_warning": "Please paste an email body or URL, upload a .eml file, or select a demo preset before running analysis.",
+    "results_heading": "Triage Verdict & Risk Telemetry",
+    "risk_score_label": "Hybrid Risk Score",
+    "classification_label": "Severity Tier",
+    "heuristic_score_label": "Heuristic Engine",
+    "ml_score_label": "Local ML Probability",
+    "urls_found_label": "URLs Extracted",
+    "forensics_heading": "Email Header Forensics (.eml)",
+    "forensics_from": "From",
+    "forensics_reply_to": "Reply-To",
+    "forensics_return_path": "Return-Path",
+    "forensics_spoofing_alert": "Sender Spoofing Mismatch Detected",
+    "forensics_spoofing_clean": "Sender Domains Aligned",
+    "forensics_not_present": "Not present",
+    "vectors_heading": "Detected Threat Vectors",
+    "no_vectors_msg": "No high-risk heuristic indicators were triggered. Always verify unexpected requests through an independent corporate channel.",
+    "extracted_urls_heading": "Extracted URLs (Defanged for Safe Review)",
+    "no_urls_msg": "No URLs detected in the analyzed text.",
+    "copilot_heading": "SOC Analyst Copilot & Action Plan",
+    "copilot_badge_llm": "Powered by Local Ollama ({model})",
+    "copilot_badge_fallback": "Deterministic Rule-Based SOC Playbook (Ollama Offline)",
+    "copilot_streaming": "Generating local SOC triage analysis...",
+    "pii_badge_masked": "LGPD PII Guard: {count} item(s) masked before LLM ({breakdown})",
+    "pii_badge_clean": "LGPD PII Guard: 0 sensitive PII items detected",
+    "pii_cat_email": "Email",
+    "pii_cat_cpf": "CPF",
+    "pii_cat_cnpj": "CNPJ",
+    "pii_cat_api_key": "API Key",
+    "pii_cat_ipv4": "IPv4",
+    "audit_logged_caption": "Anonymized scan telemetry recorded to local SQLite audit log (raw content discarded).",
+    "feedback_heading": "Human-in-the-Loop Analyst Feedback & Incident Export",
+    "feedback_confirm_btn": "Confirm Verdict",
+    "feedback_fp_btn": "Flag False Positive",
+    "feedback_confirmed_msg": "Analyst feedback recorded: Verdict Confirmed.",
+    "feedback_fp_msg": "Analyst feedback recorded: Flagged as False Positive.",
+    "export_md_btn": "Download Incident Ticket (.md)"
+  },
+  "classifications": {
+    "low": "LOW RISK",
+    "medium": "MEDIUM RISK",
+    "high": "HIGH RISK",
+    "critical": "CRITICAL THREAT"
+  },
+  "classification_summaries": {
+    "low": "Likely Legitimate — Minimal phishing signals detected.",
+    "medium": "Suspicious — Requires cautious manual verification.",
+    "high": "Likely Phishing — Do not click links or share credentials.",
+    "critical": "Confirmed High-Confidence Phishing — Quarantine & report to SOC immediately."
+  },
+  "vectors": {
+    "header_spoofing": {
+      "name": "Email Header Sender Spoofing Mismatch",
+      "description": "The visible From domain does not match Reply-To and/or Return-Path domains—a primary indicator of sender impersonation and reply hijacking.",
+      "action": "Quarantine the message, inspect mail gateway routing logs, and block the spoofed Reply-To / Return-Path domains."
+    },
+    "email_auth_failure": {
+      "name": "Email Authentication Failure (SPF / DKIM / DMARC)",
+      "description": "Authentication-Results headers report failed SPF, DKIM, or DMARC verification, indicating an unauthorized or forged sending server.",
+      "action": "Enforce strict DMARC reject policies on the email gateway and block the originating relay IP."
+    },
+    "raw_ip_url": {
+      "name": "Raw IP Address in URL",
+      "description": "Link points directly to a numeric IP host instead of a verified corporate domain—a common credential-harvesting and C2 evasion technique.",
+      "action": "Block the destination IP at the web proxy/firewall and do not open the link."
+    },
+    "url_shortener": {
+      "name": "Obfuscated URL Shortener",
+      "description": "Uses a public link shortener to hide the true landing domain from email gateways and users.",
+      "action": "Inspect the expanded destination in an isolated sandbox before allowing access."
+    },
+    "typosquatting": {
+      "name": "Brand / Corporate Domain Typosquatting",
+      "description": "Domain visually mimics or closely resembles a trusted corporate, cloud, government, or financial institution.",
+      "action": "Report the lookalike domain to SOC/threat intel for takedown and DNS sinkholing."
+    },
+    "punycode_homograph": {
+      "name": "IDN / Punycode Homograph Attack",
+      "description": "Contains an xn-- punycode label commonly abused to spoof legitimate characters visually.",
+      "action": "Treat as high-risk spoofing and block the domain immediately."
+    },
+    "urgency_coercion": {
+      "name": "Urgency & Coercion Pressure",
+      "description": "Uses artificial deadlines, suspension threats, or executive pressure to bypass normal user skepticism.",
+      "action": "Pause and verify the request out-of-band using an official internal directory."
+    },
+    "credential_harvesting": {
+      "name": "Credential / MFA Request",
+      "description": "Solicits passwords, SSO sign-ins, MFA codes, or account re-verification via an external flow.",
+      "action": "Never enter corporate credentials via email links; navigate directly to the official portal."
+    },
+    "financial_request": {
+      "name": "Financial / Payment Solicitation",
+      "description": "Requests wire transfers, urgent invoice settlement, PIX/boleto payments, or banking data updates.",
+      "action": "Verify any payment or banking change via a known phone number and dual-approval finance workflow."
+    },
+    "suspicious_tld": {
+      "name": "High-Risk Top-Level Domain (TLD)",
+      "description": "URL uses a low-reputation or frequently abused TLD commonly seen in disposable phishing infrastructure.",
+      "action": "Treat external links on disposable TLDs as untrusted and inspect in isolation."
+    }
+  },
+  "fallback": {
+    "verdict_header": "Executive SOC Verdict",
+    "drivers_header": "Key Risk Drivers",
+    "actions_header": "Recommended User & SOC Actions",
+    "low_verdict": "Low risk ({score}/100). Both heuristic indicators ({h_score}/100) and the local ML classifier ({ml_prob}%) indicate normal corporate communication with no active phishing vectors triggered.",
+    "medium_verdict": "Moderate risk ({score}/100). Suspicious linguistic or link indicators were detected (Heuristics: {h_score}/100, ML: {ml_prob}%). Treat with caution until independently verified.",
+    "high_verdict": "High risk ({score}/100). Strong phishing indicators detected (Heuristics: {h_score}/100, ML: {ml_prob}%). Likely social engineering or credential/financial lure.",
+    "critical_verdict": "Critical threat ({score}/100). Multiple high-severity attack indicators converged (Heuristics: {h_score}/100, ML: {ml_prob}%). Immediate containment recommended.",
+    "ml_driver": "Local NLP classifier flagged textual patterns with {ml_prob}% phishing probability.",
+    "no_drivers": "No malicious heuristic signatures matched; local NLP probability remained low ({ml_prob}%).",
+    "default_low_actions": [
+      "Proceed normally, while maintaining standard verification hygiene for unexpected attachments or links.",
+      "If any unexpected payment or credential change is later requested, confirm via an official internal channel."
+    ],
+    "default_elevated_actions": [
+      "Do NOT click embedded links, scan QR codes, or download attachments.",
+      "Report the message to the Security Operations Center (SOC) with full email headers for gateway blocking.",
+      "If credentials were already entered, immediately revoke active sessions, rotate passwords, and reset MFA tokens."
+    ]
+  },
+  "analytics": {
+    "heading": "Executive SOC Telemetry & Audit Overview",
+    "privacy_banner": "Privacy-by-Design Active: This dashboard aggregates strictly anonymized metadata from local SQLite (data/audit_logs.db). Zero raw message content is stored.",
+    "empty_state": "No scans have been logged yet. Run a demo preset, upload a .eml file, or run a custom scan in the Threat Triage Scanner tab to populate live SOC telemetry.",
+    "kpi_total_scans": "Total Scans",
+    "kpi_high_risk_rate": "High / Critical Rate",
+    "kpi_avg_score": "Avg Risk Score",
+    "kpi_llm_rate": "Local LLM Assisted",
+    "kpi_model_precision": "Model Precision (Analyst Feedback)",
+    "kpi_precision_na": "N/A",
+    "kpi_precision_subtext": "{confirmed}/{total} confirmed",
+    "kpi_precision_empty_subtext": "No analyst reviews yet",
+    "chart_vectors_heading": "Top Triggered Threat Vectors",
+    "chart_no_vectors": "No threat vectors triggered across logged scans yet.",
+    "chart_severity_heading": "Severity Distribution",
+    "chart_x_count": "Detections",
+    "chart_y_vector": "Threat Vector",
+    "table_heading": "Recent Anonymized Audit Log",
+    "export_csv_btn": "Export Anonymized Audit Log (.csv)",
+    "col_id": "ID",
+    "col_timestamp": "Timestamp (UTC)",
+    "col_language": "Lang",
+    "col_score": "Risk Score",
+    "col_classification": "Classification",
+    "col_urls": "URLs",
+    "col_vectors": "Triggered Vectors",
+    "col_llm": "Local LLM",
+    "col_feedback": "Analyst Feedback",
+    "feedback_confirmed": "Confirmed",
+    "feedback_false_positive": "False Positive",
+    "feedback_pending": "Pending",
+    "yes": "Yes",
+    "no": "No",
+    "none_label": "None"
+  },
+  "report": {
+    "title": "AegisLocal SOC Incident Triage Ticket",
+    "metadata_heading": "Incident Telemetry Summary",
+    "field_col": "Field",
+    "value_col": "Value",
+    "ticket_id_label": "Ticket ID",
+    "timestamp_label": "Generated At (UTC)",
+    "copilot_engine_label": "Copilot Engine",
+    "pii_masked_label": "PII Items Masked (LGPD)",
+    "analyst_feedback_label": "Analyst Verification",
+    "feedback_confirmed": "Confirmed Verdict",
+    "feedback_false_positive": "Flagged as False Positive",
+    "feedback_pending": "Pending Analyst Review",
+    "forensics_heading": "EML Header Forensics",
+    "eml_file_label": "Source EML File",
+    "spoofing_label": "Sender Spoofing Detected",
+    "not_present": "Not present",
+    "yes": "Yes",
+    "no": "No",
+    "evidence_label": "Evidence",
+    "none_label": "None",
+    "privacy_footer": "Generated 100% offline by AegisLocal SOC v2.0. Raw email bodies are never stored on disk; URLs are defanged and sensitive PII is masked prior to local LLM inference."
+  }
+}

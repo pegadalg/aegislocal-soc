@@ -1,0 +1,29 @@
+Return-Path: <bounce-alert@secure-mailer-relay.xyz>
+Delivered-To: analyst@acme-corp.com.br
+Authentication-Results: mx.acme-corp.com.br;
+    spf=fail (mx.acme-corp.com.br: domain of security@microsoft.com does not designate 185.220.101.45 as permitted sender) smtp.mailfrom=bounce-alert@secure-mailer-relay.xyz;
+    dkim=fail reason="signature verification failed" header.d=microsoft.com;
+    dmarc=fail (p=REJECT sp=REJECT dis=QUARANTINE) header.from=microsoft.com
+From: "Microsoft 365 Identity Security" <security@microsoft.com>
+Reply-To: "M365 Urgent Helpdesk" <helpdesk@micros0ft-sso-verify.com>
+To: "Finance Operations" <finance.ops@acme-corp.com.br>
+Subject: [URGENT] Microsoft 365 SSO Account Suspension & Corporate Tax Verification
+Date: Mon, 07 Dec 2026 11:42:00 -0300
+Message-ID: <20261207144200.98412@secure-mailer-relay.xyz>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Dear Employee,
+
+Our identity gateway detected an unauthorized sign-in attempt from IP 185.220.101.45 targeting your corporate Microsoft 365 SSO account (finance.ops@acme-corp.com.br).
+
+To prevent permanent account suspension within 24 hours, you must immediately verify your password, confirm your MFA token, and validate your corporate registration (CNPJ 12.345.678/0001-95 / Responsible CPF 123.456.789-00).
+
+Complete re-authentication immediately at:
+https://micros0ft-sso-verify.com/auth/mfa-reset
+
+If you are using automated SSO sync, revoke your current API key (sk-live-aegis9876543210abcdef123456) on the verification portal above before 5 PM today.
+
+Failure to confirm your credentials today will result in immediate loss of Outlook and SharePoint access.
+
+Microsoft 365 Identity Protection Team

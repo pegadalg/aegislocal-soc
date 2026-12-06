@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Local runtime artifacts (auto-generated on first run)
+data/audit_logs.db
+data/phishing_model.joblib
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.venv/
+__pycache__/
+*.pyc
+data/audit_logs.db
+data/*.joblib
+.venv/
+__pycache__/
+*.pyc
+data/audit_logs.db
+data/*.joblib
